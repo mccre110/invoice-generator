@@ -25,9 +25,16 @@ Phone: {business_phone}
 
 ## Services
 
-| Description | Hours | Rate (USD) | Amount (USD) |
-|-------------|-------|------------|--------------|
+| Description                 | Hours | Rate (USD) | Amount (USD) |
+|-----------------------------|-------|------------|--------------|
 {services_rows}
+
+---
+
+## Expenses
+| Description | Amount (USD) |
+|-------------|--------------|
+{expenses_rows}
 
 ---
 

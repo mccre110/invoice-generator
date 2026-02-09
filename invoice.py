@@ -35,6 +35,16 @@ def create_invoice_md(config):
         row = f"| {description} | {hours} | {rate:.2f} | {amount:.2f} |"
         services_rows.append(row)
 
+    # Process expenses
+    expenses_rows = []
+    expenses = config.get("expenses", [])
+    for expense in expenses:
+        description = expense.get("description", "")
+        amount = expense.get("amount", 0.0)
+        total += amount
+        row = f"| {description} | {amount:.2f} |"
+        expenses_rows.append(row)
+
     # Fill in template
     md_content = template.format(
         invoice_number=config["invoice_number"],
@@ -65,6 +75,7 @@ def create_invoice_md(config):
         client_email=config.get("client", {}).get("email", ""),
         # Services and payment
         services_rows="\n".join(services_rows),
+        expenses_rows="\n".join(expenses_rows),
         total=f"{total:.2f}",
         payment_terms=config.get("payment_terms", "Net 30"),
         payment_method=config.get("payment_method", "Bank Transfer"),

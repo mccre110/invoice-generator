@@ -25,6 +25,12 @@
             "hours": 5
         }
     ],
+    "expenses": [
+        {
+            "description": "Cloud Infrastructure Costs",
+            "amount": 150.00
+        }
+    ],
     "hourly_rate": 120.0,
     "invoice_number": 101,
     "payment_terms": "Due within 14 days",
