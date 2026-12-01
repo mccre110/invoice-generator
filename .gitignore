@@ -4,6 +4,13 @@ invoices/
 # Config file (may contain sensitive data)
 config.json
 
+# Secrets
+.env
+
+# Local notes and project virtualenv
+scratch
+.venv/
+
 # Python cache
 __pycache__/
 *.py[cod]
